@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:dist="http://schemas.android.com/apk/distribution">
+
+    <!--
+        DYNAMIC FEATURE CONFIGURATION
+
+        dist:module - Declares this as a dynamic feature module
+        dist:title - User-facing name shown during download (localized string recommended)
+
+        DELIVERY OPTIONS:
+        =================
+
+        1. dist:onDemand="true" (recommended for features users may not need)
+           - Not included in initial app install
+           - Downloaded when user requests it
+           - Example: Premium features, optional tools
+           - Saves initial install size
+
+        2. dist:onDemand="false" (install-time)
+           - Included in initial app install
+           - Available immediately, but still modular
+           - Example: Core features split for organization
+           - Doesn't save install size, but keeps code organized
+
+        3. No onDemand attribute (defaults to false)
+           - Same as dist:onDemand="false"
+
+        For this demo, we use onDemand="true" to demonstrate real downloads.
+    -->
+    <dist:module
+        dist:instant="false"
+        dist:title="@string/feature_auth_title">
+        <dist:delivery>
+            <dist:on-demand />
+        </dist:delivery>
+        <!--
+            FUSING (for pre-Lollipop devices and APK builds)
+
+            dist:include="true":
+            - Includes this module in the base APK for devices < API 21
+            - Also includes module in debug APK builds
+            - This is why debug builds have all modules pre-installed
+
+            Set to false if you want to exclude from debug builds
+            (not recommended - makes testing harder)
+        -->
+        <dist:fusing dist:include="true" />
+    </dist:module>
+
+    <!--
+        NO ACTIVITIES IN THIS MODULE!
+
+        This module uses Compose Navigation instead of Activities.
+        All navigation is handled by the base app's NavHost.
+
+        The AuthScreen Composable is loaded dynamically when the user navigates
+        to the "auth" route via DynamicNavigationUtil.
+    -->
+
+</manifest>

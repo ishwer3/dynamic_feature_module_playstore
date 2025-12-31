@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:dist="http://schemas.android.com/apk/distribution">
+
+    <dist:module
+        dist:instant="false"
+        dist:title="@string/feature_profile_title">
+        <dist:delivery>
+            <dist:on-demand />
+        </dist:delivery>
+        <dist:fusing dist:include="true" />
+    </dist:module>
+
+    <!--
+        NO ACTIVITIES IN THIS MODULE!
+
+        Uses Compose Navigation. ProfileScreen Composable is loaded
+        dynamically via the base app's NavHost.
+    -->
+
+</manifest>
